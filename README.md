@@ -29,3 +29,13 @@ Related SigmaOS **general** repositories:
 - [SigmaOS-browser](../SigmaOS-browser/README.md) — Browser component for SigmaOS
 - [SigmaOS-build-system](../SigmaOS-build-system/README.md) — GitHub description is a placeholder; component scope remains unclassified.
 - [SigmaOS-config-system](../SigmaOS-config-system/README.md) — SigmaOS declarative configuration system
+
+## Usage
+
+```bash
+sigmaos-skills --help    # list | install <path> | remove <name> | status
+```
+
+## Commands
+
+`list | install <path> | remove <name> | status`
