@@ -35,7 +35,7 @@ fn test_skills_capability_resolution_and_filtering_aaa() {
         review_skills.len()
     );
     assert!(
-        analysis_skills.len() >= 1,
+        !analysis_skills.is_empty(),
         "expected at least 1 DataAnalysis skill, got {}",
         analysis_skills.len()
     );
