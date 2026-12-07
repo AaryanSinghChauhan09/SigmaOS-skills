@@ -51,34 +51,67 @@ fn usage() -> ! {
 
 fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
-    if args.is_empty() { usage(); }
+    if args.is_empty() {
+        usage();
+    }
     let code = match args[0].as_str() {
         "list" => {
             let skills = list_skills();
-            if skills.is_empty() { println!("no skills found"); }
-            for (n, p) in skills { println!("  {n}  {}", p.display()); }
+            if skills.is_empty() {
+                println!("no skills found");
+            }
+            for (n, p) in skills {
+                println!("  {n}  {}", p.display());
+            }
             0
         }
         "install" => {
-            let Some(src) = args.get(1) else { eprintln!("sigmaos-skills: missing path"); exit(2); };
+            let Some(src) = args.get(1) else {
+                eprintln!("sigmaos-skills: missing path");
+                exit(2);
+            };
             let src_path = PathBuf::from(src);
-            if !src_path.is_dir() { eprintln!("sigmaos-skills: not a directory: {src}"); exit(1); }
-            let name = src_path.file_name().map(|s| s.to_string_lossy().into_owned()).unwrap_or_else(|| "skill".into());
-            let dest_dir = env::var_os("SIGMAOS_SKILLS_DIR").map(PathBuf::from)
-                .or_else(|| env::var_os("HOME").map(|h| PathBuf::from(h).join(".config/sigmaos/skills")))
+            if !src_path.is_dir() {
+                eprintln!("sigmaos-skills: not a directory: {src}");
+                exit(1);
+            }
+            let name = src_path
+                .file_name()
+                .map(|s| s.to_string_lossy().into_owned())
+                .unwrap_or_else(|| "skill".into());
+            let dest_dir = env::var_os("SIGMAOS_SKILLS_DIR")
+                .map(PathBuf::from)
+                .or_else(|| {
+                    env::var_os("HOME").map(|h| PathBuf::from(h).join(".config/sigmaos/skills"))
+                })
                 .unwrap_or_else(|| PathBuf::from("skills"));
             let dest = dest_dir.join(&name);
-            fs::create_dir_all(&dest_dir).unwrap_or_else(|e| { eprintln!("sigmaos-skills: {e}"); exit(1); });
+            fs::create_dir_all(&dest_dir).unwrap_or_else(|e| {
+                eprintln!("sigmaos-skills: {e}");
+                exit(1);
+            });
             #[cfg(unix)]
             match std::os::unix::fs::symlink(&src_path, &dest) {
-                Ok(()) => { println!("installed {name} -> {}", src_path.display()); 0 }
-                Err(e) => { eprintln!("sigmaos-skills: {e}"); 1 }
+                Ok(()) => {
+                    println!("installed {name} -> {}", src_path.display());
+                    0
+                }
+                Err(e) => {
+                    eprintln!("sigmaos-skills: {e}");
+                    1
+                }
             }
             #[cfg(not(unix))]
-            { eprintln!("sigmaos-skills: symlinks require unix"); 1 }
+            {
+                eprintln!("sigmaos-skills: symlinks require unix");
+                1
+            }
         }
         "remove" => {
-            let Some(name) = args.get(1) else { eprintln!("sigmaos-skills: missing name"); exit(2); };
+            let Some(name) = args.get(1) else {
+                eprintln!("sigmaos-skills: missing name");
+                exit(2);
+            };
             let mut removed = false;
             for d in skills_dirs() {
                 let p = d.join(name);
@@ -88,14 +121,24 @@ fn main() {
                     removed = true;
                 }
             }
-            if !removed { eprintln!("sigmaos-skills: skill not found: {name}"); 1 } else { 0 }
+            if !removed {
+                eprintln!("sigmaos-skills: skill not found: {name}");
+                1
+            } else {
+                0
+            }
         }
         "status" => {
-            for d in skills_dirs() { println!("  {}", d.display()); }
+            for d in skills_dirs() {
+                println!("  {}", d.display());
+            }
             println!("skills: {}", list_skills().len());
             0
         }
-        other => { eprintln!("sigmaos-skills: unknown command: {other}"); usage(); }
+        other => {
+            eprintln!("sigmaos-skills: unknown command: {other}");
+            usage();
+        }
     };
     exit(code);
 }
