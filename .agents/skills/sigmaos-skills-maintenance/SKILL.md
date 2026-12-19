@@ -1,6 +1,6 @@
 ---
 name: sigmaos-skills-maintenance
-description: Maintain SigmaOS-skills (system): Skills component for SigmaOS
+description: "Maintain SigmaOS-skills (system): Skills component for SigmaOS"
 ---
 
 # SigmaOS-skills Maintenance & Parity Skill
