@@ -1,8 +1,6 @@
 # SigmaOS-skills
 
-Skills component for SigmaOS.
-
-Skills component for SigmaOS
+Universal Agent Skill Registry and Execution Engine for SigmaOS — skill discovery, loading, and execution for AI agents.
 
 - **Category:** Developer Tools
 - **Engine:** common_lib
