@@ -1,5 +1,7 @@
 # SigmaOS-skills
 
+Skills component for SigmaOS.
+
 Skills component for SigmaOS
 
 - **Category:** Developer Tools
