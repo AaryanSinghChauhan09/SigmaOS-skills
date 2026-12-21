@@ -3,7 +3,7 @@ name = "SigmaOS-skills"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "Skills component for SigmaOS"
+description = "Universal Agent Skill Registry and Execution Engine"
 upstream = []
 
 [contract]
