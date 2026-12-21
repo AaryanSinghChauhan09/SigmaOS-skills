@@ -1,6 +1,6 @@
 # SigmaOS-skills Component Wiki
 
-Skills component for SigmaOS
+Universal Agent Skill Registry and Execution Engine
 
 ## Component contract
 
