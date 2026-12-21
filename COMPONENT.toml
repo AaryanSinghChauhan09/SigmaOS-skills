@@ -7,7 +7,7 @@ description = "Universal Agent Skill Registry and Execution Engine"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-skills"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
