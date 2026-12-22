@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Skills component for SigmaOS
+- **Description:** Universal Agent Skill Registry and Execution Engine
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-skills` · Version `0.1.0` · Kind `skills_registry` · Category `Developer Tools`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

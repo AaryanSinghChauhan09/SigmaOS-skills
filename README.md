@@ -1,6 +1,6 @@
 # SigmaOS-skills
 
-- **Description:** Skills component for SigmaOS
+- **Description:** Universal Agent Skill Registry and Execution Engine
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~1189 non-empty LOC
 - **Tests:** `tests/` present
