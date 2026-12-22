@@ -4,7 +4,7 @@ Universal Agent Skill Registry and Execution Engine
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-skills`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
